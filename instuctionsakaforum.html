@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector Studio Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f1f;
+            --bg-card: rgba(16, 20, 40, 0.8);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #f8fafc;
+            --dim: #94a3b8;
+            --accent: #6366f1;
+            --accent2: #ec4899;
+            --accent3: #14b8a6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(99,102,241,0.12), transparent 55%),
+                        radial-gradient(circle at 80% 40%, rgba(236,72,153,0.10), transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(20,184,166,0.10), transparent 50%),
+                        #06080f;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        header {
+            padding: 32px 24px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 12, 24, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 24px 80px;
+        }
+        .title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: var(--dim);
+            max-width: 720px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 28px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+        }
+        .card h3 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .section {
+            margin-top: 46px;
+        }
+        .section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .list {
+            margin-top: 12px;
+            display: grid;
+            gap: 8px;
+        }
+        .kbd {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        .code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            background: rgba(8,10,24,0.9);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            overflow-x: auto;
+        }
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px;
+            color: var(--dim);
+            text-align: center;
+            background: rgba(10, 12, 24, 0.9);
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="main.html" class="back-link">← Back to Home</a>
+            <div class="title">Vector Studio Documentation</div>
+            <div class="subtitle">Quick start, core features, shortcuts, and workflow guides for Vector Studio 2.0 Enhanced.</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Quick Start</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Create a File</h3>
+                    <p>Use the toolbar or press <span class="kbd">Ctrl</span> + <span class="kbd">N</span> to open a new file tab.</p>
+                </div>
+                <div class="card">
+                    <h3>Open a Folder</h3>
+                    <p>Open a workspace to enable file explorer, Find in Folder, and bulk rename tools.</p>
+                </div>
+                <div class="card">
+                    <h3>Run Code</h3>
+                    <p>Press <span class="kbd">F5</span> to run, <span class="kbd">Stop</span> to halt, and check output in the terminal panel.</p>
+                </div>
+                <div class="card">
+                    <h3>Save</h3>
+                    <p>Press <span class="kbd">Ctrl</span> + <span class="kbd">S</span> or use Save All for multi‑file projects.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Editor Features</h2>
+            <div class="list">
+                <div>• Ghost Pairing + Replay Timeline</div>
+                <div>• Focus Mode, Typewriter Mode, Spotlight Mode</div>
+                <div>• Snippet Vault + Scratchpad</div>
+                <div>• Command Palette + Outline</div>
+                <div>• Diff Capsules + Prototype Snapshots</div>
+                <div>• Clipboard History + Reopen Closed Tab</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Shortcuts</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Navigation</h3>
+                    <div class="list">
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">P</span> — Quick Switcher</div>
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">O</span> — Outline</div>
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">F</span> — Find</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Focus</h3>
+                    <div class="list">
+                        <div><span class="kbd">F11</span> — Focus Mode</div>
+                        <div><span class="kbd">Alt</span> + <span class="kbd">Shift</span> + <span class="kbd">T</span> — Typewriter</div>
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">L</span> — Distraction Lock</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Tools</h3>
+                    <div class="list">
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">P</span> — Command Palette</div>
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">V</span> — Clipboard History</div>
+                        <div><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">T</span> — Reopen Closed Tab</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Tips</h2>
+            <div class="code">
+                • Use Diff Capsules before big changes to compare instantly.<br>
+                • Save Snippets for repeated patterns.<br>
+                • Focus Stack is best for long coding sessions.<br>
+                • Use Find in Folder before refactors.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Vector Studio Documentation • 2026
+    </footer>
+</body>
+</html>
