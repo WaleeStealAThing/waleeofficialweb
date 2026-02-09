@@ -1,15 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vector Studio 2.0 | Next-Gen Development Platform</title>
-
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=swap"
         rel="stylesheet">
-
     <style>
         :root {
             --primary: #6366f1;
@@ -137,6 +135,89 @@
             90% {
                 opacity: 0.6;
             }
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes softGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(99, 102, 241, 0.0);
+            }
+
+            50% {
+                box-shadow: 0 0 32px rgba(99, 102, 241, 0.25);
+            }
+        }
+
+        .hero,
+        .features,
+        .editor-showcase,
+        .download-card,
+        .roadmap,
+        .contact-grid,
+        .section-header {
+            opacity: 1;
+            transform: none;
+        }
+
+        .page.active .hero,
+        .page.active .features,
+        .page.active .editor-showcase,
+        .page.active .download-card,
+        .page.active .roadmap,
+        .page.active .contact-grid,
+        .page.active .section-header {
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .page.active .hero-description {
+            animation: fadeInUp 1.1s ease both;
+        }
+
+        .page.active .cta-group {
+            animation: fadeInUp 1.3s ease both;
+        }
+
+        .page.active .feature {
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .page.active .feature:nth-child(2) {
+            animation-delay: 0.05s;
+        }
+
+        .page.active .feature:nth-child(3) {
+            animation-delay: 0.1s;
+        }
+
+        .page.active .feature:nth-child(4) {
+            animation-delay: 0.15s;
+        }
+
+        .page.active .feature:nth-child(5) {
+            animation-delay: 0.2s;
+        }
+
+        .feature:nth-child(6) {
+            animation-delay: 0.25s;
+        }
+
+        .window-frame,
+        .download-card,
+        .platform-card {
+            animation: softGlow 5s ease-in-out infinite;
         }
 
         /* NAVIGATION */
@@ -310,6 +391,7 @@
             margin-bottom: 30px;
             letter-spacing: -0.03em;
             animation: fadeInUp 1s ease;
+            user-select: none;
         }
 
         .gradient-text {
@@ -318,11 +400,14 @@
             -webkit-text-fill-color: transparent;
             background-size: 200% 200%;
             animation: gradientShift 4s ease infinite;
+            user-select: none;
         }
 
         #typewriter {
             position: relative;
             display: inline-block;
+            user-select: none;
+            caret-color: transparent;
         }
 
         #typewriter::after {
@@ -356,7 +441,8 @@
             margin: 0 auto 50px;
             font-size: clamp(1rem, 2vw, 1.25rem);
             line-height: 1.7;
-            animation: fadeInUp 1.2s ease;
+            opacity: 1 !important;
+            transform: none !important;
         }
 
         .cta-group {
@@ -365,7 +451,8 @@
             justify-content: center;
             flex-wrap: wrap;
             margin-bottom: 60px;
-            animation: fadeInUp 1.4s ease;
+            opacity: 1 !important;
+            transform: none !important;
         }
 
         .btn {
@@ -1286,7 +1373,6 @@
 </head>
 
 <body>
-
     <div id="progress"></div>
     <canvas id="bg-canvas"></canvas>
     <div class="mesh-gradient"></div>
@@ -1306,17 +1392,16 @@
 
     <!-- HOME PAGE -->
     <div id="home" class="page active">
-
         <div class="hero">
             <div class="hero-badge">
                 <span>●</span> Vector Studio 2.0 Available Now
             </div>
             <h1>
-                Build the Future with<br>
+                Build Apps with<br>
                 <span class="gradient-text"><span id="typewriter"></span></span>
             </h1>
             <p class="hero-description">
-                A modern Python development platform designed for performance, scalability, and creator freedom.
+                A Python development platform for performance and scalability.
             </p>
             <div class="cta-group">
                 <button class="btn btn-primary" onclick="showPage(event,'download')">
@@ -1340,169 +1425,167 @@
 
         <div class="section-header" style="margin-top:120px;">
             <h2 class="section-title">Core Features</h2>
-            <p class="section-subtitle">The workflow features built into Vector Studio</p>
+            <p class="section-subtitle">Workflow features in Vector Studio</p>
         </div>
 
         <div class="features">
-    <div class="feature">
-        <div class="feature-icon">&#128123;</div>
-        <h3>Ghost Pairing + Replay</h3>
-        <p>Record sessions, replay timelines, and code with your last cursor as a ghost guide.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#127919;</div>
-        <h3>Focus Stack</h3>
-        <p>Focus Mode, Typewriter Mode, and Spotlight Mode keep you locked on the line that matters.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128203;</div>
-        <h3>Snippet Vault + Scratchpad</h3>
-        <p>Capture code, tag and search it, or draft in a scratchpad and insert instantly.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#127918;</div>
-        <h3>Command Palette + Outline</h3>
-        <p>Search every action and jump to symbols fast with a dedicated outline navigator.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128736;</div>
-        <h3>Workspace Power Tools</h3>
-        <p>Find in folder, bulk rename, TODO export, clipboard history, and reopen closed tabs.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128640;</div>
-        <h3>Prototype &amp; Diff Capsules</h3>
-        <p>Create snapshot viewers, compare before/after states, and ship quick demos.</p>
-    </div>
-</div>
-<div class="section-header" style="margin-top:120px;">
-    <h2 class="section-title">Editor + Auth Experience</h2>
-    <p class="section-subtitle">A clean startup UI that mirrors the real app — editor, login, and sign up.</p>
-</div>
-
-<div class="editor-showcase">
-    <div class="editor-mock">
-        <div class="editor-bar">
-            <div class="dot" style="background:#ef4444;"></div>
-            <div class="dot" style="background:#fbbf24;"></div>
-            <div class="dot" style="background:#22c55e;"></div>
-            <span class="window-title">Vector Studio — Session</span>
-            <span class="editor-tab active">main.py</span>
-            <span class="editor-tab">styles.css</span>
-            <span class="editor-tab">app.js</span>
-        </div>
-        <div class="editor-body">
-            <div class="editor-side">
-                Explorer<br>
-                • src/<br>
-                • components/<br>
-                • assets/<br>
-                • utils.py
+            <div class="feature">
+                <div class="feature-icon">&#128123;</div>
+                <h3>Ghost Pairing + Replay</h3>
+                <p>Record sessions, replay timelines, code with past cursor as guide.</p>
             </div>
-            <div class="editor-code">
-                <span style="color:#8b5cf6;">def</span> <span style="color:#22d3ee;">focus_stack</span>():<br>
-                &nbsp;&nbsp;<span style="color:#94a3b8;"># Focus • Typewriter • Spotlight</span><br>
-                &nbsp;&nbsp;enable(<span style="color:#facc15;">&quot;ghost_pairing&quot;</span>)<br>
-                &nbsp;&nbsp;start(<span style="color:#facc15;">&quot;session_replay&quot;</span>)<br>
-                &nbsp;&nbsp;open(<span style="color:#facc15;">&quot;snippet_vault&quot;</span>)<br>
-                &nbsp;&nbsp;return <span style="color:#34d399;">&quot;locked_in&quot;</span>
+            <div class="feature">
+                <div class="feature-icon">&#127919;</div>
+                <h3>Focus Stack</h3>
+                <p>Focus Mode, Typewriter Mode, Spotlight Mode to stay focused.</p>
             </div>
-            <div class="editor-panel">
-                Inspector<br>
-                • Session: 14:22<br>
-                • WPM: 62<br>
-                • Ghost: Active<br>
-                • Diff Capsule: Ready
+            <div class="feature">
+                <div class="feature-icon">&#128203;</div>
+                <h3>Snippet Vault + Scratchpad</h3>
+                <p>Capture code, tag and search, draft in scratchpad and insert.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#127918;</div>
+                <h3>Command Palette + Outline</h3>
+                <p>Search actions and jump to symbols with outline navigator.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128736;</div>
+                <h3>Workspace Power Tools</h3>
+                <p>Find in folder, bulk rename, TODO export, clipboard history, reopen tabs.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128640;</div>
+                <h3>Prototype &amp; Diff Capsules</h3>
+                <p>Create snapshots, compare states, ship demos.</p>
             </div>
         </div>
-    </div>
 
-    <div class="auth-grid">
-        <div class="auth-card">
-            <h3>Login</h3>
-            <div class="auth-field">
-                <label>Email</label>
-                <input type="email" placeholder="you@vectorstudio.com">
+        <div class="section-header" style="margin-top:120px;">
+            <h2 class="section-title">Editor + Auth Experience</h2>
+            <p class="section-subtitle">Startup UI with editor, login, sign up.</p>
+        </div>
+
+        <div class="editor-showcase">
+            <div class="editor-mock">
+                <div class="editor-bar">
+                    <div class="dot" style="background:#ef4444;"></div>
+                    <div class="dot" style="background:#fbbf24;"></div>
+                    <div class="dot" style="background:#22c55e;"></div>
+                    <span class="window-title">Vector Studio — Session</span>
+                    <span class="editor-tab active">main.py</span>
+                    <span class="editor-tab">styles.css</span>
+                    <span class="editor-tab">app.js</span>
+                </div>
+                <div class="editor-body">
+                    <div class="editor-side">
+                        Explorer<br>
+                        • src/<br>
+                        • components/<br>
+                        • assets/<br>
+                        • utils.py
+                    </div>
+                    <div class="editor-code">
+                        <span style="color:#8b5cf6;">def</span> <span style="color:#22d3ee;">focus_stack</span>():<br>
+                        &nbsp;&nbsp;<span style="color:#94a3b8;"># Focus • Typewriter • Spotlight</span><br>
+                        &nbsp;&nbsp;enable(<span style="color:#facc15;">&quot;ghost_pairing&quot;</span>)<br>
+                        &nbsp;&nbsp;start(<span style="color:#facc15;">&quot;session_replay&quot;</span>)<br>
+                        &nbsp;&nbsp;open(<span style="color:#facc15;">&quot;snippet_vault&quot;</span>)<br>
+                        &nbsp;&nbsp;return <span style="color:#34d399;">&quot;locked_in&quot;</span>
+                    </div>
+                    <div class="editor-panel">
+                        Inspector<br>
+                        • Session: 14:22<br>
+                        • WPM: 62<br>
+                        • Ghost: Active<br>
+                        • Diff Capsule: Ready
+                    </div>
+                </div>
             </div>
-                <div class="auth-field">
-                    <label>Password</label>
-                    <input type="password" placeholder="••••••••">
+
+            <div class="auth-grid">
+                <div class="auth-card">
+                    <h3>Login</h3>
+                    <div class="auth-field">
+                        <label>Email</label>
+                        <input type="email" placeholder="you@vectorstudio.com">
+                    </div>
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <div class="auth-actions">
+                        <button class="btn-small btn-accent">Sign In</button>
+                        <button class="btn-small btn-outline">Forgot?</button>
+                    </div>
                 </div>
-                <div class="auth-actions">
-                    <button class="btn-small btn-accent">Sign In</button>
-                    <button class="btn-small btn-outline">Forgot?</button>
-                </div>
-            </div>
-            <div class="auth-card">
-                <h3>Create Account</h3>
-                <div class="auth-field">
-                    <label>Username</label>
-                    <input type="text" placeholder="yourname">
-                </div>
-                <div class="auth-field">
-                    <label>Password</label>
-                    <input type="password" placeholder="Create a password">
-                </div>
-                <div class="auth-field">
-                    <label>Confirm</label>
-                    <input type="password" placeholder="Repeat password">
-                </div>
-                <div class="auth-actions">
-                    <button class="btn-small btn-accent">Create</button>
-                    <button class="btn-small btn-outline">Sign In</button>
+
+                <div class="auth-card">
+                    <h3>Create Account</h3>
+                    <div class="auth-field">
+                        <label>Username</label>
+                        <input type="text" placeholder="yourname">
+                    </div>
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a password">
+                    </div>
+                    <div class="auth-field">
+                        <label>Confirm</label>
+                        <input type="password" placeholder="Repeat password">
+                    </div>
+                    <div class="auth-actions">
+                        <button class="btn-small btn-accent">Create</button>
+                        <button class="btn-small btn-outline">Sign In</button>
+                    </div>
                 </div>
             </div>
         </div>
-</div>
 
-<div class="section-header" style="margin-top:90px;">
-    <h2 class="section-title">More Editor Features</h2>
-    <p class="section-subtitle">Everything you see here is already inside Vector Studio.</p>
-</div>
+        <div class="section-header" style="margin-top:90px;">
+            <h2 class="section-title">More Editor Features</h2>
+            <p class="section-subtitle">All included in Vector Studio.</p>
+        </div>
 
-<div class="features">
-    <div class="feature">
-        <div class="feature-icon">⏱️</div>
-        <h3>Session Pulse</h3>
-        <p>Live session timer, WPM, and keystrokes to keep momentum visible.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">📌</div>
-        <h3>Bookmarks + Quick Switcher</h3>
-        <p>Mark important lines and jump files instantly with a fast switcher.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">📂</div>
-        <h3>Explorer Power</h3>
-        <p>Rename, duplicate, delete, copy path, and reveal in Explorer from the tree.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">🔎</div>
-        <h3>Find in Folder</h3>
-        <p>Search the entire workspace and jump to matches in one click.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">🧰</div>
-        <h3>Bulk Rename</h3>
-        <p>Find/replace, prefix/suffix, preview, and apply safe renames.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">✅</div>
-        <h3>TODO Export</h3>
-        <p>Scan TODO/FIXME/XXX and export a ready checklist.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">🧪</div>
-        <h3>Package Manager</h3>
-        <p>Install popular libraries without leaving the editor.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">🧠</div>
-        <h3>Inspector Panel</h3>
-        <p>Local code analysis, quick summaries, and fix suggestions.</p>
-    </div>
-</div>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">⏱️</div>
+                <h3>Session Pulse</h3>
+                <p>Session timer, WPM, keystrokes visible.</p>
             </div>
+            <div class="feature">
+                <div class="feature-icon">📌</div>
+                <h3>Bookmarks + Quick Switcher</h3>
+                <p>Mark lines and switch files fast.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📂</div>
+                <h3>Explorer Power</h3>
+                <p>Rename, duplicate, delete, copy path from tree.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔎</div>
+                <h3>Find in Folder</h3>
+                <p>Search workspace, jump to matches.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🧰</div>
+                <h3>Bulk Rename</h3>
+                <p>Find/replace, prefix/suffix, preview renames.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <h3>TODO Export</h3>
+                <p>Scan TODO/FIXME, export checklist.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🧪</div>
+                <h3>Package Manager</h3>
+                <p>Install libraries from editor.</p>
+            </div>
+        </div>
+
+        <div class="testimonials">
             <div class="test">
                 <p>"This looks polished and professional. Looking forward to seeing where this project goes."</p>
                 <div class="test-author">
@@ -1514,68 +1597,68 @@
                 </div>
             </div>
         </div>
-
     </div>
 
     <!-- FEATURES PAGE -->
     <div id="features" class="page">
-
         <div class="hero">
             <h1>Feature Overview</h1>
             <p class="hero-description">
-                Explore the workflow features that make Vector Studio different
+                Workflow features in Vector Studio
             </p>
         </div>
 
         <div class="features">
-    <div class="feature">
-        <div class="feature-icon">&#128123;</div>
-        <h3>Ghost Pairing Mode</h3>
-        <p>See your last session cursor as a ghost guide while you code in the present.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128247;</div>
-        <h3>Session Recorder + Replay</h3>
-        <p>Capture snapshots, scrub through time, and replay your coding timeline.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#127919;</div>
-        <h3>Focus Stack</h3>
-        <p>Focus Mode, Typewriter Mode, and Spotlight Mode remove noise and keep you on-track.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#127918;</div>
-        <h3>Command Palette + Outline</h3>
-        <p>Search every action instantly and jump to symbols with the outline navigator.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128203;</div>
-        <h3>Snippet Vault + Scratchpad</h3>
-        <p>Capture reusable code, tag and search it, and draft ideas in a scratchpad.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128202;</div>
-        <h3>Diff Capsules</h3>
-        <p>Save before/after states and view instant diffs without leaving the editor.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128274;</div>
-        <h3>Anti-Distraction Lock</h3>
-        <p>Lock switching and menu actions for a timed focus sprint.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128736;</div>
-        <h3>Workspace Power Tools</h3>
-        <p>Find in folder, bulk rename, TODO export, clipboard history, and reopen closed tabs.</p>
-    </div>
-    <div class="feature">
-        <div class="feature-icon">&#128295;</div>
-        <h3>Intent Toolbar</h3>
-        <p>Smart contextual actions appear when you select code for faster edits.</p>
-    </div>
-</div><div class="section-header" style="margin-top:120px;">
+            <div class="feature">
+                <div class="feature-icon">&#128123;</div>
+                <h3>Ghost Pairing Mode</h3>
+                <p>See last session cursor as guide while coding.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128247;</div>
+                <h3>Session Recorder + Replay</h3>
+                <p>Capture snapshots, scrub timeline, replay coding.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#127919;</div>
+                <h3>Focus Stack</h3>
+                <p>Focus Mode, Typewriter Mode, Spotlight Mode remove noise.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#127918;</div>
+                <h3>Command Palette + Outline</h3>
+                <p>Search actions, jump to symbols with outline.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128203;</div>
+                <h3>Snippet Vault + Scratchpad</h3>
+                <p>Capture code, tag/search, draft ideas.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128202;</div>
+                <h3>Diff Capsules</h3>
+                <p>Save states, view diffs in editor.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128274;</div>
+                <h3>Anti-Distraction Lock</h3>
+                <p>Lock switching for timed focus sprint.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128736;</div>
+                <h3>Workspace Power Tools</h3>
+                <p>Find in folder, bulk rename, TODO export, clipboard history, reopen tabs.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128295;</div>
+                <h3>Intent Toolbar</h3>
+                <p>Contextual actions for selected code edits.</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top:120px;">
             <h2 class="section-title">Development Roadmap</h2>
-            <p class="section-subtitle">Our plans for future updates</p>
+            <p class="section-subtitle">Plans for updates</p>
         </div>
 
         <div class="roadmap">
@@ -1593,7 +1676,7 @@
                 </div>
                 <div class="road">
                     <h4>v1.2 — Future</h4>
-                    <span>Enhanced code completion • Improved debugger • Additional language support</span>
+                    <span>Advanced code navigation • Improved debugger • Additional language support</span>
                     <div class="road-status status-planned">📅 FUTURE</div>
                 </div>
                 <div class="road">
@@ -1603,12 +1686,10 @@
                 </div>
             </div>
         </div>
-
     </div>
 
     <!-- DOWNLOAD PAGE -->
     <div id="download" class="page">
-
         <div class="download-hero">
             <div class="version-badge">
                 <div class="pulse-dot"></div>
@@ -1616,7 +1697,7 @@
             </div>
             <h1>Download Vector Studio</h1>
             <p class="hero-description">
-                Available for Windows, macOS, and Linux. Free to download and use.
+                For Windows, macOS, Linux. Free download.
             </p>
         </div>
 
@@ -1624,11 +1705,9 @@
             <div class="os-detected" id="detectedOS">
                 🔍 Detecting your system...
             </div>
-
             <button class="download-btn-main" id="mainDownloadBtn" onclick="downloadForPlatform()">
                 <span id="btnText">Download Vector Studio</span>
             </button>
-
             <div class="download-meta">
                 <div class="meta-item">
                     <span>📦</span> Size: ~85 MB
@@ -1689,16 +1768,14 @@
                 <p>• 16GB+ RAM<br>• 2GB disk space<br>• Multi-core processor<br>• High-DPI display</p>
             </div>
         </div>
-
     </div>
 
     <!-- CONTACT PAGE -->
     <div id="contact" class="page">
-
         <div class="hero">
             <h1>Get in Touch</h1>
             <p class="hero-description">
-                Have questions or feedback? We'd love to hear from you
+                Questions or feedback? Contact us.
             </p>
         </div>
 
@@ -1706,31 +1783,30 @@
             <div class="contact-card">
                 <div class="contact-icon">📧</div>
                 <h3>Email</h3>
-                <p style="color:var(--text-dim);margin-bottom:20px;">Send us a message</p>
+                <p style="color:var(--text-dim);margin-bottom:20px;">Send a message</p>
                 <a href="mailto:akramsalma708@gmail.com" class="contact-link">akramsalma708@gmail.com</a>
             </div>
             <div class="contact-card">
                 <div class="contact-icon">📞</div>
                 <h3>Phone</h3>
-                <p style="color:var(--text-dim);margin-bottom:20px;">Call during business hours</p>
+                <p style="color:var(--text-dim);margin-bottom:20px;">Call business hours</p>
                 <a href="tel:+16099828368" class="contact-link">+1 (609) 982-8368</a>
             </div>
             <div class="contact-card">
                 <div class="contact-icon">💬</div>
                 <h3>Documentation</h3>
-                <p style="color:var(--text-dim);margin-bottom:20px;">Read the full guide and shortcuts</p>
-                <a href="instuctionsakaforum.html" class="contact-link">Open Documentation →</a>
+                <p style="color:var(--text-dim);margin-bottom:20px;">Read guide and shortcuts</p>
+                <a href="documentation.html" class="contact-link">Open Documentation →</a>
             </div>
         </div>
 
         <div class="download-card" style="margin-top:80px;">
             <h2 style="margin-bottom:20px;">Need Help?</h2>
             <p style="color:var(--text-dim);margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto;">
-                Check out the documentation and tutorials to get the most out of Vector Studio.
+                Check documentation and tutorials for Vector Studio.
             </p>
-            <a class="btn btn-primary" href="instuctionsakaforum.html">View Documentation</a>
+            <a class="btn btn-primary" href="documentation.html">View Documentation</a>
         </div>
-
     </div>
 
     <footer>
@@ -1843,7 +1919,6 @@
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
-
                     if (distance < 150) {
                         ctx.beginPath();
                         ctx.strokeStyle = `rgba(99, 102, 241, ${0.2 * (1 - distance / 150)})`;
@@ -1903,14 +1978,12 @@
             if (platform.includes('linux') || userAgent.includes('linux')) {
                 return { os: 'linux', display: '🐧 Linux', file: 'VectorStudio.AppImage', available: true };
             }
-
             return { os: 'unknown', display: '💻 Your System', file: 'VectorStudio.zip', available: true };
         }
 
         function updateDownloadPage() {
             const detected = detectOS();
             detectedPlatform = detected.os;
-
             const osText = document.getElementById('detectedOS');
             const btn = document.getElementById('btnText');
             const statusPlatform = document.getElementById('statusPlatform');
@@ -1948,7 +2021,6 @@
                 alert('📱 Mobile Version Coming Soon!\n\nWe\'re working on bringing Vector Studio to mobile platforms. Stay tuned!');
                 return;
             }
-
             downloadFile(downloads[platform]);
         }
 
@@ -1963,7 +2035,6 @@
             const osText = document.getElementById('detectedOS');
             const originalText = osText.innerHTML;
             osText.innerHTML = '<strong style="color:var(--success);">✅ Download Started!</strong>';
-
             setTimeout(() => {
                 osText.innerHTML = originalText;
             }, 4000);
@@ -1987,7 +2058,6 @@
                 isDel = false;
                 pIdx = (pIdx + 1) % phrases.length;
             }
-
             setTimeout(type, isDel ? 50 : 100);
         }
         type();
@@ -2051,12 +2121,6 @@
             observer.observe(el);
         });
     </script>
-
 </body>
 
 </html>
-
-
-
-
-
